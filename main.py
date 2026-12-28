@@ -10,7 +10,7 @@ import os
 @click.option('--interval', type=click.INT, help='Interval between crawl; env INTERVAL or 60',
               default=os.environ.get('INTERVAL', 60))
 @click.option('--memory-file', default='memory.msgpack', type=click.Path(False, True, False, True, True))
-@click.option('--config', default='config.yaml', type=click.Path(True, True, False, True, True))
+@click.option('--config', default='config.yaml', type=click.Path(True, True, False, False, True))
 @click.option('--only-build-memory', is_flag=True)
 @click.option('--verbose', '-v', is_flag=True)
 def cli(interval: int, only_build_memory: bool = False, memory_file: str = 'memory.msgpack',
