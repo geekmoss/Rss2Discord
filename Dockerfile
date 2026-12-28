@@ -9,8 +9,9 @@ WORKDIR ${APP_DIR}
 COPY ./pyproject.toml ${APP_DIR}/
 COPY ./uv.lock ${APP_DIR}/
 
-RUN uv sync --frozen
+RUN uv sync --frozen --no-dev
 
 COPY . ${APP_DIR}/
 
-CMD [ "uv", "run", "main.py" ]
+# config.yaml holds webhook URLs: mount it at runtime, never build it in.
+CMD [ "uv", "run", "--no-sync", "main.py" ]
